@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#161826"/>
+  <g fill="#9184d9" font-family="Inter, sans-serif" text-anchor="middle">
+    <text x="200" y="150" font-size="64" font-weight="700">STEP</text>
+    <text x="200" y="200" font-size="26" font-weight="500" fill="#e9e9ed">SISTEM</text>
+  </g>
+</svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-ac653509-4160-4bcd-b344-74629dc40776/styles.css">
+<script src="_ds/nocturne-ac653509-4160-4bcd-b344-74629dc40776/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<meta name="ext-resource-dependency" content="assets/carousel-1.png">
+<meta name="ext-resource-dependency" content="assets/carousel-2.png">
+<meta name="ext-resource-dependency" content="assets/carousel-3.png">
+<meta name="ext-resource-dependency" content="assets/carousel-4.png">
+<meta name="ext-resource-dependency" content="assets/delatnosti-video.mp4">
+<meta name="ext-resource-dependency" content="assets/delatnosti-video-2.mp4">
+<meta name="ext-resource-dependency" content="assets/delatnosti-video-3.mp4">
+<style>
+  :root {
+    --color-accent: #7FCDFF;
+    --color-accent-100: #DFF7FF;
+    --color-accent-200: #DFF7FF;
+    --color-accent-300: #B8E6FF;
+    --color-accent-400: #9DDAFF;
+    --color-accent-500: #7FCDFF;
+    --color-accent-600: #5BB4EE;
+    --color-accent-700: #3A6C8E;
+    --color-accent-800: #274A62;
+    --color-accent-900: #12293a;
+    --color-accent-2: #7FCDFF;
+    --color-accent-2-300: #B8E6FF;
+    --color-accent-2-500: #7FCDFF;
+    --color-accent-2-900: #12293a;
+    --color-section: #143a52;
+    --color-section-glow: #1e5578;
+  }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; }
+  a { color: var(--color-accent); }
+  @keyframes heroInLeft { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: translateX(0); } }
+  #pocetna .hero-in { opacity: 0; animation: heroInLeft 0.9s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @media (prefers-reduced-motion: reduce) { #pocetna .hero-in { opacity: 1; animation: none; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes marqueeLtr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  #partneri .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  #partneri .marquee:hover .marquee-track { animation-play-state: paused; }
+  #projekti .marquee-track { display: flex; width: max-content; animation: marqueeLtr 40s linear infinite; }
+  #projekti .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { #partneri .marquee-track, #projekti .marquee-track { animation: none; } }
+  @keyframes revInRight { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: translateX(0); } }
+  #delatnosti .rev, #zasto .rev, #oprema .rev, #projekti .rev, #kontakt .rev { opacity: 0; }
+  #delatnosti[data-inview] .rev, #zasto[data-inview] .rev, #oprema[data-inview] .rev, #projekti[data-inview] .rev, #kontakt[data-inview] .rev { animation: revInRight 0.8s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @media (prefers-reduced-motion: reduce) { #delatnosti .rev, #zasto .rev, #oprema .rev, #projekti .rev, #kontakt .rev { opacity: 1; animation: none; } }
+
+  @keyframes heroGlow {
+    0%, 100% { text-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 34%, transparent), 0 0 32px color-mix(in srgb, var(--color-accent) 18%, transparent); }
+    50% { text-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 60%, transparent), 0 0 54px color-mix(in srgb, var(--color-accent) 34%, transparent); }
+  }
+  /* Premium soft white glow — Apple-style, static & elegant */
+  .head-glow, .hero-glow, .white-glow { color: #ffffff !important; animation: none; }
+  .head-glow, .white-glow { text-shadow: 0 0 1px rgba(255,255,255,0.5), 0 0 18px rgba(255,255,255,0.28), 0 2px 40px rgba(170,190,255,0.22); }
+  .hero-glow { text-shadow: 0 0 2px rgba(255,255,255,0.55), 0 0 26px rgba(255,255,255,0.3), 0 4px 60px rgba(170,190,255,0.26); }
+
+  @keyframes whiteGlow {
+    0%, 100% { text-shadow: 0 0 12px rgba(255,255,255,0.35), 0 0 28px rgba(255,255,255,0.18); }
+    50% { text-shadow: 0 0 20px rgba(255,255,255,0.7), 0 0 46px rgba(255,255,255,0.4); }
+  }
+  .white-glow { animation: whiteGlow 3.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .white-glow { animation: none; text-shadow: 0 0 18px rgba(255,255,255,0.4); } }
+
+  @keyframes revInUp { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: translateY(0); } }
+  .rev-row { opacity: 0; }
+  .rev-row[data-inview] { animation: revInUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+  @media (prefers-reduced-motion: reduce) { .rev-row { opacity: 1; animation: none; } }
+
+  #oprema .card { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease, border-color 0.35s ease; }
+  #oprema .card:hover { transform: translateY(-8px) scale(1.06) !important; border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent), 0 18px 50px color-mix(in srgb, var(--color-accent) 26%, transparent), 0 8px 24px rgba(0,0,0,0.35); z-index: 2; position: relative; }
+
+  /* ── Center-focus carousel ─────────────── */
+  @keyframes carouselGlow {
+    0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent), 0 24px 60px rgba(0,0,0,0.5), 0 0 34px color-mix(in srgb, var(--color-accent) 20%, transparent); }
+    50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 34%, transparent), 0 24px 60px rgba(0,0,0,0.5), 0 0 58px color-mix(in srgb, var(--color-accent) 40%, transparent); }
+  }
+  .carousel { position: relative; width: 100%; max-width: 1080px; margin: 0 auto; }
+  .carousel-stage { position: relative; width: 100%; height: clamp(300px, 42vw, 560px); perspective: 1400px; }
+  .carousel-card {
+    position: absolute; top: 50%; left: 50%; width: 58%; aspect-ratio: 3 / 2;
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    border-radius: 16px; overflow: hidden;
+    transition: transform 0.7s cubic-bezier(0.22,1,0.36,1), opacity 0.7s cubic-bezier(0.22,1,0.36,1), filter 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .carousel-card[data-pos="0"] { transform: translate(-50%, -50%) scale(1); opacity: 1; z-index: 5; filter: none; animation: carouselGlow 3.6s ease-in-out infinite; }
+  .carousel-card[data-pos="-1"] { transform: translate(-104%, -50%) scale(0.76); opacity: 0.62; z-index: 3; filter: brightness(0.62) blur(1px); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+  .carousel-card[data-pos="1"] { transform: translate(4%, -50%) scale(0.76); opacity: 0.62; z-index: 3; filter: brightness(0.62) blur(1px); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+  .carousel-card[data-pos="2"], .carousel-card[data-pos="-2"] { transform: translate(-50%, -50%) scale(0.6); opacity: 0; z-index: 1; filter: brightness(0.5); }
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 8;
+    width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; cursor: pointer; font-size: 22px; color: var(--color-text);
+    background: color-mix(in srgb, var(--color-bg) 55%, transparent); backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .carousel-arrow:hover { transform: translateY(-50%) scale(1.12); background: color-mix(in srgb, var(--color-accent) 28%, transparent); border-color: color-mix(in srgb, var(--color-accent) 60%, transparent); }
+  .carousel-arrow:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .carousel-prev { left: 2%; }
+  .carousel-next { right: 2%; }
+  .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 26px; }
+  .carousel-dot { width: 9px; height: 9px; border-radius: 50%; cursor: pointer; padding: 0; border: none; background: color-mix(in srgb, var(--color-text) 28%, transparent); transition: background 0.3s ease, transform 0.3s ease; }
+  .carousel-dot[data-active="true"] { background: var(--color-accent); transform: scale(1.35); }
+  .carousel-dot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .carousel-card { width: 74%; }
+    .carousel-card[data-pos="-1"] { transform: translate(-118%, -50%) scale(0.62); }
+    .carousel-card[data-pos="1"] { transform: translate(18%, -50%) scale(0.62); }
+    .carousel-arrow { width: 42px; height: 42px; font-size: 18px; }
+    .carousel-prev { left: 0; }
+    .carousel-next { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .carousel-card[data-pos="0"] { animation: none; } .carousel-card { transition: none; } }
+
+  #topnav[data-hidden="true"] { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+  #topnav[data-hidden="true"]:hover { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #nav-hover-zone { position: fixed; top: 0; left: 0; right: 0; height: 90px; z-index: 49; pointer-events: none; }
+
+  #delatnosti .rev-row h3 { transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+  #delatnosti .rev-row:hover h3 { color: #fff; text-shadow: 0 0 16px rgba(255,255,255,0.55), 0 0 30px color-mix(in srgb, var(--color-accent) 45%, transparent); transform: translateX(4px); }
+  #delatnosti .rev-row:hover i { text-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 70%, transparent); }
+  #delatnosti .rev-row i { transition: text-shadow 0.3s ease; }
+
+  .nav-links > a { transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), color 0.25s ease, text-shadow 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+  .nav-links > a:not(.btn):hover { transform: scale(1.12); color: var(--color-accent) !important; text-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 65%, transparent); }
+  .nav-links > a.btn:hover { transform: translateY(-1px) scale(1.08); border-color: color-mix(in srgb, var(--color-accent) 70%, transparent); box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 55%, transparent); }
+
+  @keyframes ctaGlow {
+    0%, 100% { box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 40%, transparent), 0 0 6px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+    50% { box-shadow: 0 0 34px color-mix(in srgb, var(--color-accent) 70%, transparent), 0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent); }
+  }
+  .hero-cta { transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+  .hero-cta:hover { transform: translateY(-2px) scale(1.08); border-color: color-mix(in srgb, var(--color-accent) 70%, transparent); animation: ctaGlow 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .hero-cta:hover { animation: none; } }
+
+  /* Hamburger bars (pseudo-elements form top/bottom lines) */
+  .nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--color-text); transition: transform 0.25s ease, top 0.25s ease; }
+  .nav-toggle-bars::before { top: -6px; }
+  .nav-toggle-bars::after { top: 6px; }
+  .nav-toggle-bars[data-open="true"] { background: transparent; }
+  .nav-toggle-bars[data-open="true"]::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle-bars[data-open="true"]::after { top: 0; transform: rotate(-45deg); }
+
+  /* ── Tablet ─────────────────────────────── */
+  @media (max-width: 900px) {
+    nav img { height: 76px !important; }
+    #projekti .marquee-track > .card { width: 46vw !important; }
+    #partneri .marquee-track > div { width: 30vw !important; }
+  }
+  /* ── Mobile ─────────────────────────────── */
+  @media (max-width: 760px) {
+    .nav-toggle { display: flex !important; }
+    nav img { height: 56px !important; }
+    .nav-links { display: none !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch !important; gap: 0 !important; background: color-mix(in srgb, #04050a 96%, transparent); backdrop-filter: blur(10px); border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); padding: 8px 0; box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+    .nav-links[data-open="true"] { display: flex !important; }
+    .nav-links > a { padding: 14px clamp(20px,5vw,32px) !important; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
+    .nav-links > a.btn { margin: 12px clamp(20px,5vw,32px) 4px; border-bottom: none !important; text-align: center; }
+    nav > div { position: relative; }
+    #projekti .marquee-track > .card { width: 82vw !important; }
+    #projekti .marquee-track > .card > div:first-child { height: 200px !important; }
+    #partneri .marquee-track > div { width: 60vw !important; }
+  }
+</style>
+<script src="image-slot.js"></script>
+</helmet>
+<div style="position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; background: radial-gradient(900px 600px at 50% 40%, color-mix(in srgb, var(--color-accent-900) 70%, transparent), transparent 62%), var(--color-bg); opacity: {{ loaderOpacity }}; visibility: {{ loaderVis }}; transition: opacity 0.6s ease, visibility 0.6s ease;">
+  <img src="assets/logo-step-sistem-dark.png" alt="STEP SISTEM" style="height: 130px; width: auto; filter: drop-shadow(0 0 26px rgba(145,132,217,0.35));">
+  <div style="width: min(280px, 62vw); height: 3px; background: color-mix(in srgb, var(--color-text) 14%, transparent); border-radius: 999px; overflow: hidden;">
+    <div style="height: 100%; width: {{ loaderPct }}%; background: linear-gradient(90deg, var(--color-accent-400), var(--color-accent)); border-radius: 999px; transition: width 0.12s linear;"></div>
+  </div>
+  <div style="font-family: var(--font-heading); font-size: 15px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--color-text) 78%, transparent); font-variant-numeric: tabular-nums;">{{ loaderPct }}%</div>
+</div>
+<div style="background: radial-gradient(1200px 720px at 82% -180px, color-mix(in srgb, var(--color-accent-900) 78%, transparent), transparent 60%), radial-gradient(1100px 820px at -10% 105%, color-mix(in srgb, black 32%, transparent), transparent 55%), var(--color-bg); color: var(--color-text); font-family: var(--font-body); min-height: 100vh; text-wrap: pretty;">
+
+  <nav id="topnav" style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 80%, transparent); border-bottom: 1px solid var(--color-divider); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 12px clamp(20px,5vw,72px); display: flex; align-items: center; gap: clamp(14px,2vw,28px); flex-wrap: wrap;">
+      <a href="#pocetna" style="display: flex; align-items: center; margin-right: auto;"><img src="assets/logo-step-sistem-dark.png" alt="STEP SISTEM" style="height: 104px; width: auto;"></a>
+      <button class="nav-toggle" aria-label="Meni" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="display: none; flex: none; width: 46px; height: 46px; align-items: center; justify-content: center; background: transparent; border: 1px solid color-mix(in srgb, var(--color-text) 22%, transparent); border-radius: 10px; cursor: pointer; padding: 0;">
+        <span class="nav-toggle-bars" data-open="{{ menuOpen }}" style="position: relative; display: block; width: 20px; height: 2px; background: var(--color-text); transition: background 0.2s;"></span>
+      </button>
+      <div class="nav-links" data-open="{{ menuOpen }}" style="display: flex; align-items: center; gap: clamp(14px,2vw,28px);">
+        <a href="#delatnosti" onClick="{{ closeMenu }}" style="font-size: 16px; color: var(--color-text); text-decoration: none;" style-hover="color: var(--color-accent)">Delatnosti</a>
+        <a href="#zasto" onClick="{{ closeMenu }}" style="font-size: 16px; color: var(--color-text); text-decoration: none;" style-hover="color: var(--color-accent)">Zašto mi</a>
+        <a href="#oprema" onClick="{{ closeMenu }}" style="font-size: 16px; color: var(--color-text); text-decoration: none;" style-hover="color: var(--color-accent)">Oprema</a>
+        <a href="#projekti" onClick="{{ closeMenu }}" style="font-size: 16px; color: var(--color-text); text-decoration: none;" style-hover="color: var(--color-accent)">Realizovani projekti</a>
+        <a href="#kontakt" onClick="{{ closeMenu }}" style="font-size: 16px; color: var(--color-text); text-decoration: none;" style-hover="color: var(--color-accent)">Kontakt</a>
+        <a href="#kontakt" onClick="{{ closeMenu }}" class="btn btn-primary" style="font-size: 15px; padding: 10px 18px; background: #40E0D0; border-color: #40E0D0; color: #fff;">Zatraži ponudu</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="pocetna" style="scroll-margin-top: 80px; position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: url('assets/sec2-1.png') center/cover no-repeat; transition: opacity 1s ease; opacity: {{ sec0 }};"></div>
+    <div style="position: absolute; inset: 0; background: url('assets/sec2-2.png') center/cover no-repeat; transition: opacity 1s ease; opacity: {{ sec1 }};"></div>
+    <div style="position: absolute; inset: 0; background: url('assets/sec2-3.png') center/cover no-repeat; transition: opacity 1s ease; opacity: {{ sec2 }};"></div>
+    <div style="position: absolute; inset: 0; background: url('assets/sec2-4.png') center/contain no-repeat #04050a; transition: opacity 1s ease; opacity: {{ sec3 }};"></div>
+    <div style="position: absolute; inset: 0; background: url('assets/sec2-5.png') center/cover no-repeat; transition: opacity 1s ease; opacity: {{ sec4 }};"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(120deg, color-mix(in srgb, #04050a 90%, transparent) 0%, color-mix(in srgb, #04050a 78%, transparent) 55%, color-mix(in srgb, var(--color-section) 72%, transparent) 100%);"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: clamp(48px,7vw,104px) clamp(20px,5vw,72px) clamp(40px,6vw,80px);">
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <div class="hero-in" style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px; animation-delay: 0.05s;">
+          <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+          <span style="font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Industrijska oprema i automatizacija</span>
+        </div>
+        <h1 class="hero-in hero-glow" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(44px,6.4vw,88px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; animation-delay: 0.18s;">
+          <span style="display: block;">Automatizacija koja</span>
+          <span style="display: block;">pokreće industriju</span>
+        </h1>
+        <p class="hero-in" style="font-size: clamp(18px,1.6vw,22px); line-height: 1.65; max-width: 62ch; margin: 28px 0 0; color: color-mix(in srgb, var(--color-text) 82%, transparent); animation-delay: 0.34s;">STEP SISTEM projektuje, proizvodi i održava industrijsku opremu i sisteme automatizacije — od idejnog rešenja do gotovog proizvoda.</p>
+        <div class="hero-in" style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 32px; animation-delay: 0.5s;">
+          <a href="#kontakt" class="btn btn-primary hero-cta" style="font-size: 17px; padding: 15px 30px;">Zatraži ponudu</a>
+          <a href="#delatnosti" class="btn btn-secondary hero-cta" style="font-size: 17px; padding: 15px 30px;">Naše delatnosti</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="delatnosti" style="scroll-margin-top: 80px; position: relative; overflow: hidden; background: radial-gradient(1200px 760px at 80% -140px, color-mix(in srgb, var(--color-section-glow) 90%, transparent), transparent 55%), linear-gradient(155deg, var(--color-section) 0%, color-mix(in srgb, var(--color-section) 50%, #04050a) 42%, #04050a 100%);">
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: clamp(48px,7vw,96px) clamp(20px,5vw,72px);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px,5vw,64px); align-items: start; margin-bottom: clamp(40px,6vw,72px);">
+        <div style="text-align: left; margin-top: -14px;">
+          <div class="rev" style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px; animation-delay: 0.05s;">
+            <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+            <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Delatnosti</span>
+          </div>
+          <h2 class="rev head-glow" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(30px,3.6vw,44px); letter-spacing: -0.015em; margin: 0 0 16px; max-width: 20ch; animation-delay: 0.15s;">Šta radimo</h2>
+          <p class="rev" style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 80%, transparent); margin: 0; max-width: 46ch; animation-delay: 0.22s;">Kompletna rešenja u industrijskoj automatizaciji — od projektovanja i izrade do puštanja u rad i održavanja.</p>
+        </div>
+        <div class="rev" style="animation-delay: 0.3s;">
+          <div style="position: relative; aspect-ratio: 3 / 4; max-width: 340px; margin-right: auto; border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); box-shadow: 0 18px 50px rgba(0,0,0,0.45);">
+            <video id="delatnosti-video" autoplay muted playsinline style="width: 100%; height: 100%; object-fit: cover; display: block; background: #04050a;">
+              <source src="assets/delatnosti-video.mp4" type="video/mp4">
+            </video>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(to top, rgba(4,5,10,0.85), transparent);">
+              <button id="dvid-toggle" aria-label="Pauza / puštanje" onClick="{{ videoToggle }}" style="flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent); background: color-mix(in srgb, var(--color-bg) 55%, transparent); backdrop-filter: blur(6px); color: var(--color-text); font-size: 16px; transition: transform 0.2s ease, background 0.2s ease;" style-hover="background: color-mix(in srgb, var(--color-accent) 32%, transparent); transform: scale(1.08)"><i id="dvid-icon" class="ph ph-pause"></i></button>
+              <div id="dvid-track" onClick="{{ videoSeek }}" style="flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-text) 24%, transparent); cursor: pointer; overflow: hidden;">
+                <div id="dvid-fill" style="height: 100%; width: 0%; background: var(--color-accent); border-radius: 3px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 56px; align-items: start; padding: 26px 0;">
+        <div style="display: flex; gap: 18px; align-items: flex-start;">
+          <i class="ph ph-cpu" style="font-size: 30px; color: var(--color-accent); line-height: 1;"></i>
+          <div><div style="font-size: 12px; color: var(--color-accent); font-feature-settings: 'tnum' 1;">01</div><h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0;">PLC programiranje</h3></div>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; max-width: 56ch;">Programiranje i integracija PLC, HMI i SCADA sistema. Automatizacija proizvodnih procesa, puštanje u rad i optimizacija postojećih linija.</p>
+      </div>
+      <hr class="hr" style="margin: 0;">
+
+      <div class="rev-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 56px; align-items: start; padding: 26px 0;">
+        <div style="display: flex; gap: 18px; align-items: flex-start;">
+          <i class="ph ph-cube" style="font-size: 30px; color: var(--color-accent); line-height: 1;"></i>
+          <div><div style="font-size: 12px; color: var(--color-accent); font-feature-settings: 'tnum' 1;">02</div><h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0;">Elektro ormari</h3></div>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; max-width: 56ch;">Projektovanje i izrada razvodnih i upravljačkih ormara po zahtevu — od jednostavnih razvoda do kompleksnih upravljačkih sistema.</p>
+      </div>
+      <hr class="hr" style="margin: 0;">
+
+      <div class="rev-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 56px; align-items: start; padding: 26px 0;">
+        <div style="display: flex; gap: 18px; align-items: flex-start;">
+          <i class="ph ph-gear-six" style="font-size: 30px; color: var(--color-accent); line-height: 1;"></i>
+          <div><div style="font-size: 12px; color: var(--color-accent); font-feature-settings: 'tnum' 1;">03</div><h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0;">Izrada industrijskih mašina</h3></div>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; max-width: 56ch;">Kompletan razvoj mašina od idejnog rešenja, preko konstrukcije i izrade, do montaže i puštanja u rad — prilagođeno vašem proizvodnom procesu.</p>
+      </div>
+      <hr class="hr" style="margin: 0;">
+
+      <div class="rev-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 56px; align-items: start; padding: 26px 0;">
+        <div style="display: flex; gap: 18px; align-items: flex-start;">
+          <i class="ph ph-lightning" style="font-size: 30px; color: var(--color-accent); line-height: 1;"></i>
+          <div><div style="font-size: 12px; color: var(--color-accent); font-feature-settings: 'tnum' 1;">04</div><h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0;">Elektro instalacije</h3></div>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; max-width: 56ch;">Industrijske elektroinstalacije, energetski razvodi i ožičenje postrojenja u skladu sa važećim standardima i propisima.</p>
+      </div>
+      <hr class="hr" style="margin: 0;">
+
+      <div class="rev-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 56px; align-items: start; padding: 26px 0;">
+        <div style="display: flex; gap: 18px; align-items: flex-start;">
+          <i class="ph ph-wrench" style="font-size: 30px; color: var(--color-accent); line-height: 1;"></i>
+          <div><div style="font-size: 12px; color: var(--color-accent); font-feature-settings: 'tnum' 1;">05</div><h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; margin: 2px 0 0;">Održavanje</h3></div>
+        </div>
+        <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0; max-width: 56ch;">Preventivno i korektivno održavanje opreme i postrojenja. Brz odziv, servis i rezervni delovi za minimalne zastoje u proizvodnji.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zasto" style="scroll-margin-top: 80px; position: relative; overflow: hidden;">
+    <video autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"><source src="assets/zasto-video.mp4" type="video/mp4"></video>
+    <div style="position: absolute; inset: 0; background: linear-gradient(120deg, color-mix(in srgb, #04050a 92%, transparent) 0%, color-mix(in srgb, #04050a 80%, transparent) 55%, color-mix(in srgb, var(--color-section) 74%, transparent) 100%);"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: clamp(52px,7vw,96px) clamp(20px,5vw,72px);">
+      <div class="rev" style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px; animation-delay: 0.05s;">
+        <span style="width: 44px; height: 1px; background: var(--color-accent-300); flex: none;"></span>
+        <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-300);">Zašto mi</span>
+      </div>
+      <h2 class="rev head-glow" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(30px,3.6vw,44px); letter-spacing: -0.015em; margin: 0 0 36px; max-width: 22ch; color: var(--color-text); animation-delay: 0.15s;">Pouzdan partner od ideje do proizvodnje</h2>
+      <div class="rev" style="display: flex; flex-wrap: wrap; gap: clamp(28px,5vw,64px); margin: 0 0 48px; animation-delay: 0.2s;">
+        <div>
+          <div class="head-glow count-up" data-target="6" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(40px,5vw,60px); line-height: 1; letter-spacing: -0.02em;">0</div>
+          <div style="font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent); margin-top: 8px;">godina iskustva</div>
+        </div>
+        <div style="width: 1px; align-self: stretch; background: color-mix(in srgb, var(--color-text) 18%, transparent);"></div>
+        <div>
+          <div class="head-glow count-up" data-target="50" data-suffix="+" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(40px,5vw,60px); line-height: 1; letter-spacing: -0.02em;">0</div>
+          <div style="font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 72%, transparent); margin-top: 8px;">uspešno završenih projekata</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(28px,4vw,48px);">
+        <div class="rev" style="animation-delay: 0.25s;">
+          <i class="ph ph-squares-four" style="font-size: 32px; color: var(--color-accent-300);"></i>
+          <h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; margin: 16px 0 8px;">Rešenje na jednom mestu</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Od projektovanja i izrade do montaže i održavanja — jedan pouzdan partner za ceo proces.</p>
+        </div>
+        <div class="rev" style="animation-delay: 0.35s;">
+          <i class="ph ph-factory" style="font-size: 32px; color: var(--color-accent-300);"></i>
+          <h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; margin: 16px 0 8px;">Domaća proizvodnja</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Mašine i ormari izrađeni kod nas, uz laku podršku, servis i dostupne rezervne delove.</p>
+        </div>
+        <div class="rev" style="animation-delay: 0.45s;">
+          <i class="ph ph-medal" style="font-size: 32px; color: var(--color-accent-300);"></i>
+          <h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; margin: 16px 0 8px;">Iskustvo u industriji</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Realizovani projekti automatizacije za fabrike i proizvodna postrojenja različitih grana.</p>
+        </div>
+        <div class="rev" style="animation-delay: 0.55s;">
+          <i class="ph ph-clock-countdown" style="font-size: 32px; color: var(--color-accent-300);"></i>
+          <h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; margin: 16px 0 8px;">Brz odziv</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 78%, transparent);">Kratki rokovi i dostupnost kada zastoj košta — servis i intervencije bez odlaganja.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="oprema" style="scroll-margin-top: 80px; position: relative; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: url('assets/oprema-bg.png') center/cover no-repeat; opacity: 0.8;"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-bg) 0%, color-mix(in srgb, var(--color-bg) 42%, transparent) 14%, color-mix(in srgb, var(--color-bg) 32%, transparent) 50%, color-mix(in srgb, var(--color-bg) 42%, transparent) 86%, var(--color-bg) 100%);"></div>
+    <div style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: clamp(52px,7vw,96px) clamp(20px,5vw,72px);">
+      <div class="rev" style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px; animation-delay: 0.05s;">
+        <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+        <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Oprema</span>
+      </div>
+      <h2 class="rev head-glow" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(30px,3.6vw,44px); letter-spacing: -0.015em; margin: 0 0 40px; max-width: 22ch; animation-delay: 0.15s;">Proizvodi i oprema</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+        <div class="card rev" style="animation-delay: 0.25s;">
+          <i class="ph ph-cube" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">Upravljački i razvodni ormari</div>
+          <p class="card-body">Ormari izrađeni po meri — od napajanja do kompletne procesne automatike.</p>
+        </div>
+        <div class="card rev" style="animation-delay: 0.32s;">
+          <i class="ph ph-gauge" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">Senzori i merna oprema</div>
+          <p class="card-body">Senzorika i instrumentacija za precizno merenje i nadzor procesa.</p>
+        </div>
+        <div class="card rev" style="animation-delay: 0.39s;">
+          <i class="ph ph-fan" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">Frekventni regulatori i pogoni</div>
+          <p class="card-body">Pogonska tehnika i regulacija motora za efikasan i pouzdan rad.</p>
+        </div>
+        <div class="card rev" style="animation-delay: 0.46s;">
+          <i class="ph ph-cpu" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">PLC i HMI kontroleri</div>
+          <p class="card-body">Programabilni kontroleri i operaterski paneli vodećih proizvođača.</p>
+        </div>
+        <div class="card rev" style="animation-delay: 0.53s;">
+          <i class="ph ph-plugs" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">Elektro i pneumatske komponente</div>
+          <p class="card-body">Sklopni aparati, ožičenje i pneumatika za izgradnju postrojenja.</p>
+        </div>
+        <div class="card rev" style="animation-delay: 0.6s;">
+          <i class="ph ph-package" style="font-size: 26px; color: var(--color-accent);"></i>
+          <div class="card-title">Rezervni delovi</div>
+          <p class="card-body">Nabavka i isporuka rezervnih delova za brz povratak u pogon.</p>
+        </div>
+      </div>
+
+      <div class="rev" style="margin-top: clamp(48px,6vw,80px); animation-delay: 0.3s;">
+        <div class="carousel">
+          <div class="carousel-stage">
+            <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="4">
+              <div class="carousel-card" data-pos="{{ slide.pos }}" style="background-image: url('{{ slide.src }}');"></div>
+            </sc-for>
+          </div>
+          <button class="carousel-arrow carousel-prev" aria-label="Prethodna slika" onClick="{{ prev }}"><i class="ph ph-caret-left"></i></button>
+          <button class="carousel-arrow carousel-next" aria-label="Sledeća slika" onClick="{{ next }}"><i class="ph ph-caret-right"></i></button>
+        </div>
+        <div class="carousel-dots">
+          <sc-for list="{{ slides }}" as="slide" hint-placeholder-count="4">
+            <button class="carousel-dot" data-active="{{ slide.isActive }}" aria-label="Slika {{ slide.n }}" onClick="{{ slide.go }}"></button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projekti" style="scroll-margin-top: 80px; position: relative; overflow: hidden;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: clamp(52px,7vw,96px) clamp(20px,5vw,72px);">
+      <div class="rev" style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px; animation-delay: 0.05s;">
+        <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+        <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Reference</span>
+      </div>
+      <h2 class="rev head-glow" style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(30px,3.6vw,44px); letter-spacing: -0.015em; margin: 0 0 12px; max-width: 22ch; animation-delay: 0.15s;">Realizovani projekti</h2>
+      <p class="rev" style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0 0 40px; max-width: 58ch; animation-delay: 0.22s;">Izbor projekata koje smo isporučili — od projektovanja i izrade do puštanja u rad.</p>
+      <div class="marquee" style="overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);">
+        <div class="marquee-track">
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-1" shape="rect" src="assets/proj-pakovanje.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Industrijska mašina</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Automatska linija za pakovanje</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Projektovanje, izrada i montaža kompletne linije sa PLC upravljanjem.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-2" shape="rect" src="assets/proj-ormari.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Elektro ormari</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Razvodni i upravljački ormari</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Izrada i ožičenje ormara po projektu, sa testiranjem i dokumentacijom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-3" shape="rect" src="assets/proj-modernizacija.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Automatizacija</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Modernizacija upravljanja postrojenjem</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">PLC programiranje, vizualizacija i integracija sa postojećom opremom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-4" shape="rect" src="assets/proj-robot.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Robotika</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Robotska ruka za manipulaciju</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Integracija robotske ruke za manipulaciju sa Siemens programom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-5" shape="rect" src="assets/proj-regulatori.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Frekventni regulatori</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Ubrzanje linije za serijsku proizvodnju</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Povećanje kapaciteta linije primenom frekventnih regulatora.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;" aria-hidden="true">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-1-b" shape="rect" src="assets/proj-pakovanje.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Industrijska mašina</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Automatska linija za pakovanje</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Projektovanje, izrada i montaža kompletne linije sa PLC upravljanjem.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;" aria-hidden="true">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-2-b" shape="rect" src="assets/proj-ormari.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Elektro ormari</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Razvodni i upravljački ormari</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Izrada i ožičenje ormara po projektu, sa testiranjem i dokumentacijom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;" aria-hidden="true">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-3-b" shape="rect" src="assets/proj-modernizacija.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Automatizacija</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Modernizacija upravljanja postrojenjem</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">PLC programiranje, vizualizacija i integracija sa postojećom opremom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;" aria-hidden="true">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-4-b" shape="rect" src="assets/proj-robot.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Robotika</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Robotska ruka za manipulaciju</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Integracija robotske ruke za manipulaciju sa Siemens programom.</div>
+            </div>
+          </div>
+          <div class="card" style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 3 * 20px) / 4); margin-right: 20px; padding: 0; overflow: hidden;" aria-hidden="true">
+            <div style="height: 180px; background: var(--color-neutral-100); border-bottom: 1px solid var(--color-divider);"><image-slot id="proj-5-b" shape="rect" src="assets/proj-regulatori.png" placeholder="Fotografija projekta" style="width: 100%; height: 100%;"></image-slot></div>
+            <div style="padding: 22px;">
+              <div class="card-kicker">Frekventni regulatori</div>
+              <div class="card-title" style="margin: 4px 0 8px;">Ubrzanje linije za serijsku proizvodnju</div>
+              <div class="card-body" style="font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 74%, transparent);">Povećanje kapaciteta linije primenom frekventnih regulatora.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" style="max-width: 1200px; margin: 0 auto;">
+
+  <sc-if value="{{ showPartners }}" hint-placeholder-val="{{ true }}">
+    <section id="partneri" style="scroll-margin-top: 80px;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: clamp(40px,5vw,72px) clamp(20px,5vw,72px);">
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 28px;">
+          <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+          <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Partneri i klijenti</span>
+        </div>
+        <div class="marquee" style="overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);">
+          <div class="marquee-track">
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-1.png" alt="Hisense" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-2.png" alt="ENEL" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-3.png" alt="Gorenje" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-4.png" alt="Freskop Valjevo" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-5.png" alt="Mioni" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-6.png" alt="Poliform" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;"><img src="assets/partner-7.png" alt="Elko Tim" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-1.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-2.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-3.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-4.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-5.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-6.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+            <div style="flex: none; width: calc((min(1200px, 100vw - 2 * clamp(20px,5vw,72px)) - 4 * 20px) / 5); margin-right: 20px; height: 84px; background: var(--color-neutral-100); border: 1px solid var(--color-divider); border-radius: var(--radius-md); display: grid; place-items: center; padding: 14px 18px;" aria-hidden="true"><img src="assets/partner-7.png" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <hr class="hr" style="max-width: 1200px; margin: 0 auto;">
+
+  <section id="kontakt" style="scroll-margin-top: 80px;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: clamp(52px,7vw,96px) clamp(20px,5vw,72px);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px,5vw,72px);">
+        <div class="rev" style="animation-delay: 0.1s;">
+          <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px;">
+            <span style="width: 44px; height: 1px; background: var(--color-accent); flex: none;"></span>
+            <span style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent);">Kontakt</span>
+          </div>
+          <h2 style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(28px,3.4vw,40px); letter-spacing: -0.015em; margin: 0 0 12px; max-width: 18ch;">Zatražite ponudu</h2>
+          <p style="font-size: 15.5px; line-height: 1.65; color: color-mix(in srgb, var(--color-text) 78%, transparent); margin: 0 0 28px; max-width: 46ch;">Opišite nam projekat ili potrebnu opremu — vraćamo vam se sa ponudom u najkraćem roku.</p>
+
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ submit }}" style="display: grid; gap: 14px; max-width: 460px;">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px;">
+                <div class="field"><label>Ime i prezime</label><input name="Ime i prezime" class="input" type="text" required="required" placeholder="Vaše ime"></div>
+                <div class="field"><label>Firma</label><input name="Firma" class="input" type="text" placeholder="Naziv firme"></div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px;">
+                <div class="field"><label>Email</label><input name="Email" class="input" type="email" required="required" placeholder="email@firma.rs"></div>
+                <div class="field"><label>Telefon</label><input name="Telefon" class="input" type="tel" placeholder="06x xxx xxxx"></div>
+              </div>
+              <div class="field"><label>Poruka</label><textarea name="Poruka" class="input" required="required" placeholder="Opišite projekat ili potrebnu opremu..."></textarea></div>
+              <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #ff8080;">Slanje nije uspelo. Pokušajte ponovo ili nam pišite direktno na email.</p></sc-if>
+              <button type="submit" class="btn btn-primary" style="font-size: 14px; padding: 11px 20px; justify-self: start;">{{ btnLabel }}</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px solid var(--color-accent); border-radius: var(--radius-lg); padding: 28px; max-width: 460px; background: color-mix(in srgb, var(--color-accent) 8%, transparent);">
+              <i class="ph ph-check-circle" style="font-size: 34px; color: var(--color-accent);"></i>
+              <h3 style="font-family: var(--font-heading); font-weight: 500; font-size: 20px; margin: 12px 0 6px;">Hvala na upitu!</h3>
+              <p style="font-size: 15px; line-height: 1.6; margin: 0; color: color-mix(in srgb, var(--color-text) 80%, transparent);">Vaš upit je zabeležen. Javljamo vam se u najkraćem roku na ostavljene kontakte.</p>
+            </div>
+          </sc-if>
+        </div>
+
+        <div class="rev" style="animation-delay: 0.28s;">
+          <div style="display: grid; gap: 18px; margin-bottom: 28px;">
+            <a href="mailto:office@stepsistem.rs" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--color-text);" style-hover="color: var(--color-accent)">
+              <span style="width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 1px solid var(--color-divider); border-radius: var(--radius-md);"><i class="ph ph-envelope" style="font-size: 20px; color: var(--color-accent);"></i></span>
+              <span><span style="display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Email</span><span style="font-size: 16px;">office@stepsistem.rs</span></span>
+            </a>
+            <a href="tel:+381694675677" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--color-text);" style-hover="color: var(--color-accent)">
+              <span style="width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: 1px solid var(--color-divider); border-radius: var(--radius-md);"><i class="ph ph-phone" style="font-size: 20px; color: var(--color-accent);"></i></span>
+              <span><span style="display: block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 55%, transparent);">Telefon</span><span style="font-size: 16px;">069 467 56 77</span></span>
+            </a>
+          </div>
+          <sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); overflow: hidden;">
+              <a href="https://www.google.com/maps/search/?api=1&query=STEP-SISTEM+Dimitrija+Tucovi%C4%87a" target="_blank" rel="noopener" style="display: block; width: 100%; height: 100%;"><img src="assets/map-location.png" alt="Mapa lokacije STEP SISTEM" style="width: 100%; height: 100%; object-fit: cover; display: block;"></a>
+              <div style="position: absolute; left: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: color-mix(in srgb, var(--color-bg) 78%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--color-divider); border-radius: var(--radius-md); pointer-events: none;">
+                <i class="ph ph-map-pin" style="font-size: 16px; color: var(--color-accent);"></i>
+                <span style="font-size: 13px;">Naša lokacija</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--color-divider);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: clamp(32px,4vw,52px) clamp(20px,5vw,72px); display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between;">
+      <img src="assets/logo-step-sistem-dark.png" alt="STEP SISTEM" style="height: 34px; width: auto;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent);">
+        <span>office@stepsistem.rs</span>
+        <span>069 467 56 77</span>
+      </div>
+      <span style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 50%, transparent);">© 2026 STEP SISTEM · Industrijska oprema i automatizacija</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showPartners&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sekcije&quot;}, &quot;showMap&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Sekcije&quot;}}">
+class Component extends DCLogic {
+  state = { sent: false, secIdx: 0, loadPct: 0, loaded: false, menuOpen: false, sending: false, error: false, carIdx: 0 };
+  carImages = ['assets/carousel-1.png', 'assets/carousel-2.png', 'assets/carousel-3.png', 'assets/carousel-4.png'];
+  carNext = () => this.setState(s => ({ carIdx: (s.carIdx + 1) % this.carImages.length }));
+  carPrev = () => this.setState(s => ({ carIdx: (s.carIdx - 1 + this.carImages.length) % this.carImages.length }));
+  carGo = (i) => () => this.setState({ carIdx: i });
+  toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
+  closeMenu = () => this.setState({ menuOpen: false });
+  componentWillUnmount() { clearInterval(this._secTimer); clearInterval(this._loadTimer); if (this._io) this._io.disconnect(); if (this._io2) this._io2.disconnect(); if (this._cio) this._cio.disconnect(); if (this._rio) this._rio.disconnect(); if (this._onNavScroll) window.removeEventListener('scroll', this._onNavScroll); if (this._onNavMove) window.removeEventListener('mousemove', this._onNavMove); if (this._navZone) this._navZone.remove(); }
+  componentDidMount() {
+    const vid = document.querySelector('#zasto video');
+    if (vid) { vid.muted = true; vid.loop = true; vid.play().catch(() => {}); }
+    const dvid = document.getElementById('delatnosti-video');
+    if (dvid) {
+      const playlist = ['assets/delatnosti-video.mp4', 'assets/delatnosti-video-2.mp4', 'assets/delatnosti-video-3.mp4'];
+      let di = 0;
+      dvid.muted = true; dvid.defaultPlaybackRate = 1.3; dvid.playbackRate = 1.3;
+      dvid.addEventListener('play', () => { dvid.playbackRate = 1.3; });
+      dvid.addEventListener('ended', () => {
+        di = (di + 1) % playlist.length;
+        dvid.src = playlist[di];
+        dvid.load(); dvid.playbackRate = 1.3; dvid.play().catch(() => {});
+      });
+      const icon = document.getElementById('dvid-icon');
+      const fill = document.getElementById('dvid-fill');
+      dvid.addEventListener('play', () => { if (icon) icon.className = 'ph ph-pause'; });
+      dvid.addEventListener('pause', () => { if (icon) icon.className = 'ph ph-play'; });
+      dvid.addEventListener('timeupdate', () => { if (fill && dvid.duration) fill.style.width = (dvid.currentTime / dvid.duration * 100) + '%'; });
+      dvid.play().catch(() => {});
+    }
+    this._loadTimer = setInterval(() => {
+      this.setState(s => {
+        const next = Math.min(100, s.loadPct + Math.floor(Math.random() * 7) + 3);
+        if (next >= 100) {
+          clearInterval(this._loadTimer);
+          setTimeout(() => this.setState({ loaded: true }), 480);
+        }
+        return { loadPct: next };
+      });
+    }, 90);
+    this._secTimer = setInterval(() => {
+      this.setState(s => ({ secIdx: (s.secIdx + 1) % 5 }));
+    }, 2000);
+    const els = ['oprema', 'projekti', 'kontakt'].map(id => document.getElementById(id)).filter(Boolean);
+    const highEls = ['delatnosti', 'zasto'].map(id => document.getElementById(id)).filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-inview', ''); this._io.unobserve(e.target); } });
+      }, { threshold: 0.2 });
+      els.forEach(el => this._io.observe(el));
+      this._io2 = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-inview', ''); this._io2.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '-38% 0px -38% 0px' });
+      highEls.forEach(el => this._io2.observe(el));
+    } else { [...els, ...highEls].forEach(el => el.setAttribute('data-inview', '')); }
+    const nav = document.getElementById('topnav');
+    if (nav) {
+      let lastY = window.scrollY;
+      const zone = document.createElement('div');
+      zone.id = 'nav-hover-zone';
+      document.body.appendChild(zone);
+      this._navZone = zone;
+      const show = () => nav.setAttribute('data-hidden', 'false');
+      this._onNavMove = (e) => { if (e.clientY < 90) show(); };
+      window.addEventListener('mousemove', this._onNavMove, { passive: true });
+      this._onNavScroll = () => {
+        const y = window.scrollY;
+        if (this.state.menuOpen) { show(); lastY = y; return; }
+        if (y > lastY + 6 && y > 140) nav.setAttribute('data-hidden', 'true');
+        else if (y < lastY - 6 || y < 80) show();
+        lastY = y;
+      };
+      window.addEventListener('scroll', this._onNavScroll, { passive: true });
+    }
+    const rows = document.querySelectorAll('.rev-row');
+    if ('IntersectionObserver' in window && rows.length) {
+      const queue = [];
+      let running = false;
+      const runNext = () => {
+        if (running || !queue.length) return;
+        running = true;
+        const el = queue.shift();
+        el.setAttribute('data-inview', '');
+        setTimeout(() => { running = false; runNext(); }, 620);
+      };
+      this._rio = new IntersectionObserver((entries) => {
+        entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1)
+          .forEach(e => { this._rio.unobserve(e.target); queue.push(e.target); });
+        runNext();
+      }, { threshold: 0, rootMargin: '0px 0px -18% 0px' });
+      rows.forEach(el => this._rio.observe(el));
+    } else { rows.forEach(el => el.setAttribute('data-inview', '')); }
+    const counters = document.querySelectorAll('.count-up');
+    if ('IntersectionObserver' in window && counters.length) {
+      this._cio = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target; this._cio.unobserve(el);
+          const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          const dur = 4100; const start = performance.now();
+          const step = (now) => {
+            const p = Math.min((now - start) / dur, 1);
+            const val = Math.round((1 - Math.pow(1 - p, 3)) * target);
+            el.textContent = val + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(el => this._cio.observe(el));
+    }
+  }
+  submit = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    this.setState({ sending: true, error: false });
+    const data = new FormData(form);
+    data.append('_subject', 'Novi upit za ponudu — STEP SISTEM');
+    data.append('_captcha', 'false');
+    fetch('https://formsubmit.co/ajax/office@stepsistem.rs', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(r => { if (r.ok) { this.setState({ sent: true, sending: false }); } else { this.setState({ error: true, sending: false }); } })
+      .catch(() => this.setState({ error: true, sending: false }));
+  };
+  renderVals() {
+    return {
+      slides: this.carImages.map((src, i) => {
+        const n = this.carImages.length;
+        let rel = i - this.state.carIdx;
+        if (rel > n / 2) rel -= n;
+        if (rel < -n / 2) rel += n;
+        return { src, pos: rel, n: i + 1, isActive: i === this.state.carIdx, go: this.carGo(i) };
+      }),
+      next: this.carNext,
+      prev: this.carPrev,
+      videoToggle: () => { const v = document.getElementById('delatnosti-video'); if (!v) return; if (v.paused) { v.play(); } else { v.pause(); } },
+      videoSeek: (e) => { const v = document.getElementById('delatnosti-video'); const t = document.getElementById('dvid-track'); if (!v || !t || !v.duration) return; const r = t.getBoundingClientRect(); v.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * v.duration; },
+      menuOpen: this.state.menuOpen,
+      toggleMenu: this.toggleMenu,
+      closeMenu: this.closeMenu,
+      loaderPct: this.state.loadPct,
+      loaderOpacity: this.state.loaded ? 0 : 1,
+      loaderVis: this.state.loaded ? 'hidden' : 'visible',
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      error: this.state.error,
+      btnLabel: this.state.sending ? 'Šaljem...' : 'Pošalji upit',
+      submit: this.submit,
+      showPartners: this.props.showPartners ?? true,
+      showMap: this.props.showMap ?? true,
+      sec0: this.state.secIdx === 0 ? 1 : 0,
+      sec1: this.state.secIdx === 1 ? 1 : 0,
+      sec2: this.state.secIdx === 2 ? 1 : 0,
+      sec3: this.state.secIdx === 3 ? 1 : 0,
+      sec4: this.state.secIdx === 4 ? 1 : 0,
+    };
+  }
+}
+</script>
+</body>
+</html>
